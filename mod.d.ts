@@ -1,4 +1,4 @@
-/**
+/*
 * @license Apache-2.0
 *
 * Copyright (c) 2026 The Stdlib Authors.
@@ -16,12 +16,28 @@
 * limitations under the License.
 */
 
-'use strict';
+// TypeScript Version: 4.1
+
+/// <reference types="https://cdn.jsdelivr.net/gh/stdlib-js/types@main/index.d.ts"/>
+
+import { float32ndarray, ndarray } from '@stdlib/types/ndarray';
 
 /**
-* BLAS level 2 routine to perform one of the matrix-vector operations `y = alpha*A*x + beta*y` or `y = alpha*A^T*x + beta*y`.
+* Performs one of the matrix-vector operations `y = alpha*A*x + beta*y` or `y = alpha*A^T*x + beta*y`, where `alpha` and `beta` are scalars, `x` and `y` are one-dimensional ndarrays, and `A` is an `M` by `N` matrix.
 *
-* @module @stdlib/blas-base-ndarray-sgemv
+* ## Notes
+*
+* -   The function expects the following ndarrays:
+*
+*     -   a two-dimensional input ndarray corresponding to `A`.
+*     -   a one-dimensional input ndarray corresponding to `x`.
+*     -   a one-dimensional input/output ndarray corresponding to `y`.
+*     -   a zero-dimensional ndarray specifying whether `A` should be transposed, conjugate-transposed, or not transposed.
+*     -   a zero-dimensional ndarray containing a scalar constant corresponding to `alpha`.
+*     -   a zero-dimensional ndarray containing a scalar constant corresponding to `beta`.
+*
+* @param arrays - array-like object containing ndarrays
+* @returns output ndarray
 *
 * @example
 * var Float32Matrix = require( '@stdlib/ndarray-matrix-float32' );
@@ -29,7 +45,6 @@
 * var Float32Tensor0D = require( '@stdlib/ndarray-tensor0d-float32' );
 * var Int32Tensor0D = require( '@stdlib/ndarray-tensor0d-int32' );
 * var resolveEnum = require( '@stdlib/blas-base-transpose-operation-resolve-enum' );
-* var sgemv = require( '@stdlib/blas-base-ndarray-sgemv' );
 *
 * var A = new Float32Matrix( [ [ 1.0, 2.0, 3.0 ], [ 4.0, 5.0, 6.0 ] ] );
 * var x = new Float32Vector( [ 1.0, 2.0, 3.0 ] );
@@ -39,18 +54,15 @@
 * var alpha = new Float32Tensor0D( 1.0 );
 * var beta = new Float32Tensor0D( 1.0 );
 *
-* var out = sgemv( [ A, x, y, trans, alpha, beta ] );
+* var z = sgemv( [ A, x, y, trans, alpha, beta ] );
 * // returns <ndarray>[ 18.0, 37.0 ]
 *
-* var bool = ( out === y );
+* var bool = ( z === y );
 * // returns true
 */
-
-// MODULES //
-
-var main = require( './main.js' );
+declare function sgemv( arrays: [ float32ndarray, float32ndarray, float32ndarray, ndarray, float32ndarray, float32ndarray ] ): float32ndarray;
 
 
 // EXPORTS //
 
-module.exports = main;
+export = sgemv;
